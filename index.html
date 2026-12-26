@@ -20,10 +20,10 @@
   --cream: #fff4e6;
   --cream-2: rgba(255, 244, 230, 0.72);
   --gold: #ffc870;
-  --label-paper: #f6eee3;
-  --label-ink: #1f1a30;
-  --label-soft: #5d5470;
-  --label-rule: rgba(31, 26, 48, 0.18);
+  --label-paper: transparent;
+  --label-ink: #fff4e6;
+  --label-soft: rgba(255, 244, 230, 0.76);
+  --label-rule: rgba(255, 244, 230, 0.24);
   --plum: #6b2f7d;
   --reader-bg: #f6eee3;
   --reader-ink: #1f1a30;
@@ -60,6 +60,13 @@ button { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 #world { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.scrim {
+  position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .9s ease;
+  background:
+    linear-gradient(90deg, rgba(14, 9, 36, 0.78) 0%, rgba(14, 9, 36, 0.58) 26%, rgba(14, 9, 36, 0.18) 42%, rgba(14, 9, 36, 0) 52%),
+    linear-gradient(0deg, rgba(14, 9, 36, 0.6) 0%, rgba(14, 9, 36, 0) 15%);
+}
+body.away .scrim { opacity: 1; }
 #veil { position: fixed; inset: 0; background: var(--night); z-index: 40; transition: opacity 1.2s ease; pointer-events: none; }
 #veil.gone { opacity: 0; }
 
@@ -122,23 +129,24 @@ body.away .intro { opacity: 0; transform: translateY(-24px); pointer-events: non
   position: fixed; z-index: 15; left: max(4vw, 22px); top: 50%;
   width: min(430px, 38vw); max-height: min(76vh, 760px); overflow: auto; overscroll-behavior: contain;
   background: var(--label-paper); color: var(--label-ink);
-  padding: 30px 30px 26px; box-shadow: 0 40px 80px -30px rgba(8, 4, 28, 0.75);
+  padding: 6px 18px 6px 0; text-shadow: 0 1px 14px rgba(12, 6, 34, 0.55);
+  scrollbar-width: thin; scrollbar-color: rgba(255,244,230,.3) transparent;
   transform: translateY(-50%); opacity: 0; pointer-events: none;
   transition: opacity .45s ease, transform .6s cubic-bezier(.2,.7,.2,1);
 }
 .label.show { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
 .label.leaving { opacity: 0; transform: translateY(calc(-50% + 14px)); }
 .label h2 {
-  margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.85rem; line-height: 1.05;
+  margin: 0; font-family: var(--serif); font-weight: 500; font-size: 2.15rem; line-height: 1.05;
   letter-spacing: -0.01em; font-variation-settings: "opsz" 48; text-wrap: balance;
 }
-.label .year { margin: 8px 0 16px; font-size: 15px; color: var(--plum); font-weight: 600; }
+.label .year { margin: 10px 0 18px; font-size: 15px; color: var(--gold); font-weight: 600; }
 .label p { margin: 0 0 12px; font-size: 15.5px; }
 .label ul { margin: 0 0 14px; padding: 0 0 0 18px; font-size: 15.5px; }
 .label li { margin: 0 0 7px; }
-.label li::marker { color: var(--plum); }
+.label li::marker { color: var(--gold); }
 .label dl { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0 0 14px; font-size: 15px; }
-.label dt { font-weight: 700; margin-top: 8px; }
+.label dt { font-weight: 600; margin-top: 10px; color: var(--gold); font-size: 14px; }
 .label dd { margin: 0; color: var(--label-soft); }
 .label .note {
   border-top: 1px solid var(--label-rule); padding-top: 12px; margin-top: 14px;
@@ -149,17 +157,17 @@ body.away .intro { opacity: 0; transform: translateY(-24px); pointer-events: non
 .label .meta { font-size: 14px; color: var(--label-soft); margin: 0 0 6px; }
 .label-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .label-links a, .label-links button {
-  display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px;
-  background: var(--label-ink); color: var(--label-paper); text-decoration: none; font-size: 14px; font-weight: 600;
-  border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 17px; border-radius: 999px;
+  background: var(--cream); color: var(--night); text-decoration: none; font-size: 14px; font-weight: 600;
+  border: 0; cursor: pointer; text-shadow: none;
 }
-.label-links a.alt, .label-links button.alt { background: transparent; color: var(--label-ink); box-shadow: inset 0 0 0 1.5px var(--label-ink); }
-.label-links a:hover, .label-links button:hover { background: var(--plum); color: #fff; box-shadow: none; }
+.label-links a.alt, .label-links button.alt { background: rgba(20, 12, 46, 0.25); color: var(--cream); box-shadow: inset 0 0 0 1.5px rgba(255, 244, 230, 0.6); }
+.label-links a:hover, .label-links button:hover { background: var(--gold); color: var(--night); box-shadow: none; }
 .contact-id { display: flex; gap: 14px; align-items: center; margin: 4px 0 16px; }
 .contact-id img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; background: var(--label-rule); }
 .contact-id p { margin: 0; font-size: 15px; color: var(--label-soft); }
 .minor { font-size: 14px; color: var(--label-soft); }
-.minor a { color: var(--plum); }
+.minor a { color: var(--gold); }
 
 /* ---------- Rail ---------- */
 .rail {
@@ -193,11 +201,12 @@ body.away .intro { opacity: 0; transform: translateY(-24px); pointer-events: non
   .rail-count { display: block; }
   .label {
     left: 12px; right: 12px; width: auto; top: auto; bottom: calc(80px + env(safe-area-inset-bottom, 0px));
-    max-height: 46vh; transform: translateY(16px); padding: 22px 20px 20px;
+    max-height: 46vh; transform: translateY(16px); padding: 4px 6px 8px;
   }
   .label.show { transform: none; }
   .label.leaving { transform: translateY(14px); }
-  .label h2 { font-size: 1.5rem; }
+  .label h2 { font-size: 1.65rem; }
+  .scrim { background: linear-gradient(0deg, rgba(14, 9, 36, 0.94) 0%, rgba(14, 9, 36, 0.86) 46%, rgba(14, 9, 36, 0.35) 60%, rgba(14, 9, 36, 0) 70%); }
   .intro { top: calc(12vh + env(safe-area-inset-top, 0px)); right: 22px; }
   .top-actions .chip-btn.hide-sm { display: none; }
   .hint { display: none; }
@@ -248,6 +257,7 @@ body.reading .top, body.reading .rail, body.reading .label, body.reading .intro 
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
 <div id="veil"></div>
 
 <div class="top">
